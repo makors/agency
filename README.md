@@ -1,5 +1,5 @@
 > [!WARNING]
-> agency is no longer actively maintained.
+> agency is no longer actively maintained. Try [T3OS](https://github.com/pingdotgg/t3os) instead.
 
 <p align="center">
   <picture>
