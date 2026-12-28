@@ -223,6 +223,13 @@ export default function App() {
 
   return (
     <div className="min-h-svh">
+      <p className="bg-band px-5 py-3 text-center text-band-foreground">
+        agency is no longer actively maintained. Try{' '}
+        <a href="https://github.com/pingdotgg/t3os" className="font-semibold underline underline-offset-4">
+          T3OS
+        </a>{' '}
+        instead.
+      </p>
       <div className="relative">
 
         <header className="relative mx-auto flex max-w-6xl items-center justify-between px-5 pt-6 sm:px-8">
