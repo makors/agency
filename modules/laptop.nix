@@ -17,6 +17,14 @@
     hybrid-sleep.enable = false;
   };
 
+  # The targets above only bind this system's own systemd. A privileged
+  # container that runs systemd has its own logind, which sees the closed lid
+  # and writes to /sys/power/state itself. That put the machine to sleep on
+  # 2026-12-27, and the Nvidia driver did not survive the resume. Without
+  # write permission the kernel refuses to open this file, even for root.
+  # To allow sleep again until the next boot: chmod 644 /sys/power/state
+  systemd.tmpfiles.settings.no-sleep."/sys/power/state".z.mode = "0444";
+
   # If the last step of a reboot hangs (a stuck driver, say), the hardware
   # watchdog resets the machine after this long. systemd's default is 10min.
   systemd.settings.Manager.RebootWatchdogSec = "2min";
