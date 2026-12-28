@@ -13,6 +13,11 @@ in
 {
   networking.networkmanager.enable = true;
 
+  # resolvconf restarts nscd each time a network comes up. At boot that is
+  # more than systemd's default of 5 starts in 10 seconds, which left nscd
+  # failed after every boot.
+  systemd.services.nscd.startLimitBurst = 30;
+
   # SSH: keys only.
   services.openssh = {
     enable = true;

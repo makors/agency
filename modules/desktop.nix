@@ -53,7 +53,8 @@ let
   # Selkies streams display :N to a browser at port 6080+N. The size stays
   # fixed whatever the browser's window: agents count on their coordinates
   # and screenshots, so a person who opens a desktop must not resize it.
-  # Audio, printing and gamepads are off: the desktops have none.
+  # Audio, printing and gamepads are off: the desktops have none. Video is
+  # encoded on the CPU; the service below hides the GPU.
   viewer = pkgs.writeShellScript "agency-selkies" ''
     exec ${lib.getExe selkies} \
       --addr 127.0.0.1 --port $((6080 + $1)) \
@@ -61,7 +62,7 @@ let
       --manual-resolution true --manual-width ${width} --manual-height ${height} \
       --audio-enabled false --microphone-enabled false \
       --gamepad-enabled false --webcam-enabled false \
-      --printing-enabled false \
+      --printing-enabled false --use-cpu true \
       --ui-title "Desktop :$1"
   '';
 
@@ -366,6 +367,12 @@ in
         serviceConfig = {
           RuntimeDirectory = "agency-selkies/%i";
           RuntimeDirectoryMode = "0700";
+          # Selkies opens the Nvidia card at startup, even with nobody
+          # watching. On 2026-12-27 the driver had broken, these processes
+          # could not be killed, and a reboot hung for minutes with the
+          # machine off the network. Hide the GPU, and don't wait long.
+          PrivateDevices = true;
+          TimeoutStopSec = 10;
         };
       };
 

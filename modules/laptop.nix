@@ -17,6 +17,10 @@
     hybrid-sleep.enable = false;
   };
 
+  # If the last step of a reboot hangs (a stuck driver, say), the hardware
+  # watchdog resets the machine after this long. systemd's default is 10min.
+  systemd.settings.Manager.RebootWatchdogSec = "2min";
+
   # Turn the built-in screen off after two idle minutes.
   boot.kernelParams = [ "consoleblank=120" ];
 
